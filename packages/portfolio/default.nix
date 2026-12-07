@@ -69,7 +69,9 @@ in
     patchPhase = ''
       # This is included as a submodule during development, but needs to be linked
       # as a flake input for Nix to see it. Symlinks confuse Node
-      cp -r ${self.inputs.selwonklib} selwonklib
+      # WTF: Need to rmdir otherwise it'll copy the directory into selwonklib, rather than as selwonklib
+      rmdir selwonklib
+      cp -r ${self.inputs.selwonklib}/ selwonklib
       ln -s ${assets} assets
     '';
 
