@@ -93,7 +93,7 @@
       };
 
       minecraft = {
-        enable = true;
+        enable = false;
         whitelist.kieranknowles1 = "55b348b0-9713-42ca-922f-f2e763296ff0";
       };
 
