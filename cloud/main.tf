@@ -70,3 +70,13 @@ module "budget" {
   alert_email = var.alert_email
   project     = var.project
 }
+
+module "workers" {
+  source = "./workers"
+
+  zone_id = var.cloudflare_zone_id
+  account_id = var.cloudflare_account_id
+  fqdn = "garden.${var.domain}"
+  # TODO: Possibly manage worker itself through tofu
+  worker_name = "garden"
+}
