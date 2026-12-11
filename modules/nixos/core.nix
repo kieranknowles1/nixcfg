@@ -74,8 +74,8 @@
 
         flake.rebuild
         # Dependencies of rebuild
-        nvd
-        nix-output-monitor
+        dix
+        rom
       ]
       ++ (lib.optionals config.custom.desktop.enable [
         fsearch # Everything clone. GUI only

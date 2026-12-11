@@ -15,21 +15,22 @@ pub fn update_flake_inputs() -> std::io::Result<()> {
 }
 
 pub fn build_output(flake: &Path, target: &str, out_link: &Path) -> std::io::Result<()> {
-    // Run in `nom`, a wrapper that gives a fancy progress indicator
-    let status = Command::new("nom")
+    // Run in `rom`, a wrapper that gives a fancy progress indicator
+    let status = Command::new("rom")
         .current_dir(flake)
         .arg("build")
         .arg(target)
+        .arg("--")
         .arg("--out-link")
         .arg(out_link)
         .status()?;
 
-    check_ok(status, "nom build")
+    check_ok(status, "rom build")
 }
 
 pub fn diff_systems(old: &Path, new: &Path) -> std::io::Result<String> {
-    let diff = Command::new("nvd").arg("diff").arg(old).arg(new).output()?;
-    check_ok(diff.status, "nvd diff")?;
+    let diff = Command::new("dix").arg("diff").arg(old).arg(new).output()?;
+    check_ok(diff.status, "dix diff")?;
     Ok(String::from_utf8(diff.stdout).unwrap())
 }
 
