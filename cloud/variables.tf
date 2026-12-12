@@ -26,9 +26,9 @@ variable "cloudflare_zone_id" {
 }
 
 variable "cloudflare_account_id" {
-  type = string
+  type        = string
   description = "Account ID for Cloudflare"
-  sensitive = true
+  sensitive   = true
 }
 
 variable "ipv4" {
@@ -43,7 +43,7 @@ variable "domain" {
 variable "unproxied_subdomains" {
   type        = list(string)
   description = "Subdomains to not proxy through CloudFlare, must match NixOS server module configurations"
-  default     = ["photos"]
+  default     = ["photos", "papers"]
 }
 
 variable "project" {
