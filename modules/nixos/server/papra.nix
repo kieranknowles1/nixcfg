@@ -36,7 +36,6 @@
         papra.dataDir = "${cfg.data.baseDirectory}/papra";
         papra.dbDir = "${cfg.data.fastDirectory}/papra";
         subdomains.${cfgp.subdomain} = {
-          useCloudflareProxy = false;
           proxyPort = cfg.ports.papra;
         };
 
