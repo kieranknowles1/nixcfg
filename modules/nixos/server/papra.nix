@@ -36,6 +36,7 @@
         papra.dataDir = "${cfg.data.baseDirectory}/papra";
         papra.dbDir = "${cfg.data.fastDirectory}/papra";
         subdomains.${cfgp.subdomain} = {
+          useCloudflareProxy = false;
           proxyPort = cfg.ports.papra;
         };
 
@@ -77,6 +78,8 @@
       };
 
       sops.secrets."papra/oidc-secret" = {};
+      sops.secrets."papra/owlrelay-api-key" = {};
+      sops.secrets."papra/owlrelay-webhook-secret" = {};
       sops.templates."papra.env" = let
         raw = lib.singleton {
           providerId = "authelia";
@@ -103,6 +106,13 @@
           # https://www.better-auth.com/docs/plugins/generic-oauth#configuration for
           # more details.
           AUTH_PROVIDERS_CUSTOMS=${builtins.toJSON raw}
+
+          # The API key used to interact with OwlRelay for the intake emails.
+          OWLRELAY_API_KEY=${config.sops.placeholder."papra/owlrelay-api-key"}
+
+          # The secret to use when verifying webhooks, should be a random string
+          # between 16 and 128 characters.
+          INTAKE_EMAILS_WEBHOOK_SECRET=${config.sops.placeholder."papra/owlrelay-webhook-secret"}
         '';
       };
 
@@ -227,18 +237,11 @@
           # KV_STORE_PURGE_EXPIRED_ENTRIES_RUN_ON_STARTUP=true
 
           # Whether intake emails are enabled.
-          # INTAKE_EMAILS_IS_ENABLED=false
-
-          # The secret to use when verifying webhooks, should be a random string
-          # between 16 and 128 characters.
-          # INTAKE_EMAILS_WEBHOOK_SECRET=please-change-me
+          INTAKE_EMAILS_IS_ENABLED = true;
 
           # The driver to use when generating email addresses for intake emails, value
           # can be one of: `owlrelay`, `catch-all`.
-          # INTAKE_EMAILS_DRIVER=catch-all
-
-          # The API key used to interact with OwlRelay for the intake emails.
-          # OWLRELAY_API_KEY=change-me
+          INTAKE_EMAILS_DRIVER = "owlrelay";
 
           # The webhook URL to use when generating email addresses for intake emails
           # with OwlRelay, if not provided, the webhook will be inferred from the
